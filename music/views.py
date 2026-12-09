@@ -1,5 +1,6 @@
 
 
+
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import render, get_object_or_404, redirect
@@ -36,7 +37,7 @@ class SongListView(ListView):
 def song_detail(request, id):
     song = get_object_or_404(
         Song.objects.select_related(
-            'artist', 'genre'
+            'artist', 'genre', 'album'
         ).prefetch_related('genres'),
         id=id
     )
@@ -46,6 +47,7 @@ def song_detail(request, id):
     })
 
 
+@login_required
 def add_song(request):
     if request.method == 'POST':
         form = SongForm(
@@ -64,6 +66,7 @@ def add_song(request):
     })
 
 
+@login_required
 def edit_song(request, id):
     song = get_object_or_404(
         Song.objects.prefetch_related('genres'),
@@ -89,6 +92,7 @@ def edit_song(request, id):
     })
 
 
+@login_required
 def delete_song(request, id):
     song = get_object_or_404(Song, id=id)
 
@@ -114,7 +118,8 @@ def register(request):
     return render(request, 'music/register.html', {
         'form': form
     })
-    
+
+
 from rest_framework import viewsets
 from .serializers import SongSerializer
 
