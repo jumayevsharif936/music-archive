@@ -1,0 +1,155 @@
+
+
+{% extends 'music/base.html' %}
+
+{% block title %}Edit Song{% endblock %}
+
+{% block content %}
+
+<style>
+    .genre-checkboxes ul {
+        list-style: none;
+        padding: 0;
+        margin: 10px 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .genre-checkboxes li {
+        background: rgba(37, 139, 255, 0.1);
+        border: 1px solid rgba(37, 139, 255, 0.3);
+        border-radius: 8px;
+        padding: 10px 15px;
+    }
+
+    .genre-checkboxes label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        margin: 0;
+    }
+
+    .genre-checkboxes input[type="checkbox"] {
+        cursor: pointer;
+        width: 17px;
+        height: 17px;
+    }
+
+    .current-song-image {
+        max-width: 180px;
+        border-radius: 12px;
+        margin-top: 10px;
+    }
+</style>
+
+<div class="row justify-content-center py-5">
+    <div class="col-md-7">
+        <div class="detail-card p-4">
+
+            <h2 class="fw-bold mb-4">
+                🎵 Qo‘shiqni tahrirlash
+            </h2>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Qo‘shiq nomi
+                    </label>
+                    {{ form.title }}
+                    {{ form.title.errors }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Ijrochi
+                    </label>
+                    {{ form.artist }}
+                    {{ form.artist.errors }}
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">
+                        Janrlarni tanlang
+                    </label>
+
+                    <div class="genre-checkboxes">
+                        {{ form.genres }}
+                    </div>
+
+                    {{ form.genres.errors }}
+                </div>
+
+                <div class="row mb-3">
+
+                    <div class="col-6">
+                        <label class="form-label">
+                            Daqiqa
+                        </label>
+                        {{ form.minutes }}
+                        {{ form.minutes.errors }}
+                    </div>
+
+                    <div class="col-6">
+                        <label class="form-label">
+                            Sekund
+                        </label>
+                        {{ form.seconds }}
+                        {{ form.seconds.errors }}
+                    </div>
+
+                </div>
+
+                <!-- Hozirgi rasm -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">
+                        Hozirgi rasm
+                    </label>
+
+                    {% if song.image %}
+                        <div>
+                            <img src="{{ song.image.url }}"
+                                 alt="{{ song.title }}"
+                                 class="current-song-image">
+                        </div>
+                    {% else %}
+                        <p class="muted-text">
+                            Hozircha rasm yuklanmagan.
+                        </p>
+                    {% endif %}
+                </div>
+
+                <!-- Yangi rasm -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold">
+                        Yangi rasm yuklash
+                    </label>
+
+                    {{ form.image }}
+                    {{ form.image.errors }}
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        <i class="bi bi-check-circle"></i>
+                        Saqlash
+                    </button>
+
+                    <a href="{% url 'song_list' %}"
+                       class="btn btn-secondary">
+                        Bekor qilish
+                    </a>
+
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

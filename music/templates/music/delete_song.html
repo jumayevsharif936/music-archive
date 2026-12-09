@@ -1,0 +1,37 @@
+
+{% extends 'music/base.html' %}
+
+{% block title %}Delete Song{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center py-5">
+    <div class="col-md-6">
+        <div class="detail-card p-5 text-center">
+
+            <h2 class="fw-bold mb-3">🗑 Delete Song</h2>
+
+            <p class="muted-text">
+                Haqiqatan ham ushbu qo‘shiqni o‘chirmoqchimisiz?
+            </p>
+
+            <h4 class="mb-4">{{ song.title }}</h4>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-danger">
+                    Yes, Delete
+                </button>
+
+                <a href="{% url 'song_list' %}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

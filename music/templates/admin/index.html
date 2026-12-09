@@ -1,0 +1,357 @@
+
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+
+<style>
+    #content {
+        padding: 25px !important;
+    }
+
+    .dashboard-hero {
+        padding: 32px;
+        border-radius: 18px;
+        background: linear-gradient(110deg, #142943, #101a2d);
+        border: 1px solid #29415f;
+        margin-bottom: 28px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .dashboard-hero h1 {
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 10px;
+        color: white;
+    }
+
+    .dashboard-hero p {
+        color: #a9bad0;
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .hero-label {
+        display: inline-block;
+        background: rgba(37,139,255,.15);
+        color: #55a5ff;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: bold;
+        margin-bottom: 17px;
+        letter-spacing: 1px;
+    }
+
+    .dashboard-layout {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .dashboard-sidebar {
+        background: #111c2e;
+        border: 1px solid #26364d;
+        border-radius: 14px;
+        padding: 20px 14px;
+        height: fit-content;
+        position: sticky;
+        top: 20px;
+    }
+
+    .sidebar-title {
+        color: #71849f;
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        padding: 0 10px;
+        margin-bottom: 15px;
+    }
+
+    .side-link {
+        display: block;
+        padding: 12px;
+        border-radius: 8px;
+        color: #b9c8dc !important;
+        text-decoration: none !important;
+        margin-bottom: 5px;
+        transition: .2s;
+    }
+
+    .side-link:hover {
+        background: #1d304b;
+        color: white !important;
+    }
+
+    .side-link.active {
+        background: #203c5e;
+        color: #55a5ff !important;
+        border-left: 3px solid #258bff;
+    }
+
+    .dashboard-main {
+        min-width: 0;
+    }
+
+    .section-heading {
+        font-size: 19px;
+        font-weight: 700;
+        color: white;
+        margin: 0 0 18px;
+    }
+
+    .music-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+    }
+
+    .music-panel {
+        background: #172338;
+        border: 1px solid #293c56;
+        border-radius: 14px;
+        overflow: hidden;
+        transition: .25s;
+    }
+
+    .music-panel:hover {
+        transform: translateY(-4px);
+        border-color: #258bff;
+        box-shadow: 0 12px 30px rgba(0,0,0,.2);
+    }
+
+    .panel-header {
+        padding: 20px;
+        background: #1d304b;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+    }
+
+    .panel-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 11px;
+        background: #294766;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 22px;
+    }
+
+    .panel-header h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0;
+        color: white;
+    }
+
+    .panel-header small {
+        color: #9aadc5;
+    }
+
+    .panel-body {
+        padding: 16px;
+    }
+
+    .model-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 5px;
+        border-bottom: 1px solid #29394f;
+    }
+
+    .model-row:last-child {
+        border-bottom: none;
+    }
+
+    .model-name {
+        color: #e6edf7 !important;
+        font-weight: 600;
+        text-decoration: none !important;
+    }
+
+    .model-name:hover {
+        color: #55a5ff !important;
+    }
+
+    .model-actions {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        display: inline-block;
+        padding: 7px 10px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 600;
+        text-decoration: none !important;
+    }
+
+    .add-btn {
+        background: rgba(37,139,255,.15);
+        color: #55a5ff !important;
+    }
+
+    .edit-btn {
+        background: rgba(255,48,79,.12);
+        color: #ff7185 !important;
+    }
+
+    .action-btn:hover {
+        filter: brightness(1.3);
+    }
+
+    .dashboard-footer {
+        color: #71849f;
+        font-size: 12px;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #26364d;
+    }
+
+    @media(max-width: 750px) {
+        .dashboard-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .dashboard-sidebar {
+            position: static;
+        }
+
+        .dashboard-hero h1 {
+            font-size: 23px;
+        }
+    }
+</style>
+
+<div class="dashboard-hero">
+    <span class="hero-label">MUSIC MANAGEMENT SYSTEM</span>
+
+    <h1>Welcome to Music Archive 🎵</h1>
+
+    <p>
+        Musiqa kutubxonangizni bitta joydan boshqaring.
+        Qo'shiqlar va ijrochilarni nazorat qiling.
+    </p>
+</div>
+
+<div class="dashboard-layout">
+
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-title">MAIN MENU</div>
+
+        <a href="{% url 'admin:index' %}" class="side-link active">
+            🏠 Dashboard
+        </a>
+
+        <div class="sidebar-title mt-4">MANAGEMENT</div>
+
+        {% for app in app_list %}
+            {% for model in app.models %}
+                <a href="#app-{{ app.app_label }}" class="side-link">
+                    🎵 {{ model.name }}
+                </a>
+            {% endfor %}
+        {% endfor %}
+
+        <div class="sidebar-title mt-4">ACCOUNT</div>
+
+        <a href="/" class="side-link">
+            🌐 View Website
+        </a>
+    </aside>
+
+    <section class="dashboard-main">
+
+        <h2 class="section-heading">Management Overview</h2>
+
+        <div class="music-grid">
+
+            {% for app in app_list %}
+
+            <div class="music-panel" id="app-{{ app.app_label }}">
+
+                <div class="panel-header">
+
+                    <div class="panel-icon">
+                        {% if app.app_label == "music" %}
+                            🎧
+                        {% else %}
+                            ⚙️
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <h3>{{ app.name }}</h3>
+                        <small>{{ app.models|length }} ta bo'lim</small>
+                    </div>
+
+                </div>
+
+                <div class="panel-body">
+
+                    {% for model in app.models %}
+
+                    <div class="model-row">
+
+                        <div>
+                            {% if model.admin_url %}
+                                <a href="{{ model.admin_url }}"
+                                   class="model-name">
+                                    {{ model.name }}
+                                </a>
+                            {% else %}
+                                <span class="model-name">
+                                    {{ model.name }}
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <div class="model-actions">
+
+                            {% if model.add_url and model.perms.add %}
+                                <a href="{{ model.add_url }}"
+                                   class="action-btn add-btn">
+                                    + Add
+                                </a>
+                            {% endif %}
+
+                            {% if model.admin_url and model.perms.change %}
+                                <a href="{{ model.admin_url }}"
+                                   class="action-btn edit-btn">
+                                    Edit
+                                </a>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <p>Hozircha mavjud bo'limlar yo'q.</p>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="dashboard-footer">
+            Music Archive Administration © 2026
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

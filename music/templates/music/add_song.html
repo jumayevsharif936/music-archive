@@ -1,0 +1,97 @@
+
+
+
+{% extends 'music/base.html' %}
+
+{% block title %}Add New Song{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center py-5">
+    <div class="col-md-7">
+        <div class="detail-card p-4">
+
+            <h2 class="fw-bold mb-4">
+                🎵 Yangi qo‘shiq qo‘shish
+            </h2>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- Qo‘shiq nomi -->
+                <div class="mb-3">
+                    <label class="form-label">Qo‘shiq nomi</label>
+                    {{ form.title }}
+                    {{ form.title.errors }}
+                </div>
+
+                <!-- Ijrochi -->
+                <div class="mb-3">
+                    <label class="form-label">Ijrochi</label>
+                    {{ form.artist }}
+                    {{ form.artist.errors }}
+                </div>
+
+                <!-- Janrlar -->
+                <div class="mb-3">
+                    <label class="form-label">Janrlar</label>
+                    {{ form.genres }}
+                    {{ form.genres.errors }}
+
+                    <small class="muted-text">
+                        Bir nechta janr tanlashingiz mumkin.
+                    </small>
+                </div>
+
+                <!-- Davomiyligi -->
+                <label class="form-label">
+                    Qo‘shiq davomiyligi
+                </label>
+
+                <div class="row mb-3">
+
+                    <div class="col-6">
+                        <label class="form-label">Daqiqa</label>
+                        {{ form.minutes }}
+                        {{ form.minutes.errors }}
+                    </div>
+
+                    <div class="col-6">
+                        <label class="form-label">Sekund</label>
+                        {{ form.seconds }}
+                        {{ form.seconds.errors }}
+                    </div>
+
+                </div>
+
+                <!-- Rasm yuklash -->
+                <div class="mb-4">
+                    <label class="form-label">
+                        🖼️ Qo‘shiq rasmi
+                    </label>
+
+                    {{ form.image }}
+                    {{ form.image.errors }}
+
+                    <small class="muted-text">
+                        Qo‘shiq uchun rasm tanlang.
+                    </small>
+                </div>
+
+                <!-- Tugmalar -->
+                <button type="submit" class="btn btn-primary">
+                    Saqlash
+                </button>
+
+                <a href="{% url 'song_list' %}"
+                   class="btn btn-secondary">
+                    Bekor qilish
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

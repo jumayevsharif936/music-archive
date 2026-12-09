@@ -1,0 +1,164 @@
+
+
+
+{% extends 'music/base.html' %}
+{% load static %}
+{% load music_filters %}
+
+{% block title %}Music Archive | Home{% endblock %}
+
+{% block content %}
+
+<!-- Music Banner -->
+<div class="music-banner mb-4">
+    <img src="{% static 'images/music_banner.jpg' %}"
+         alt="Music Banner"
+         class="img-fluid w-100 rounded-4">
+</div>
+
+<!-- Music Video -->
+<div class="music-video mb-4">
+    <h3 class="fw-bold mb-3">Music Video 🎬</h3>
+
+    <video
+        controls
+        playsinline
+        preload="auto"
+        width="100%"
+        height="350"
+        style="display: block; background: black;"
+    >
+        <source
+            src="{% static 'videos/music_video.mp4' %}"
+            type="video/mp4"
+        >
+        Brauzeringiz videoni qo‘llab-quvvatlamaydi.
+    </video>
+</div>
+
+<!-- Hero Section -->
+<section class="hero">
+    <span class="badge bg-primary mb-3">MUSIC COLLECTION</span>
+    <h1 class="display-5 fw-bold">Discover Your Music 🎧</h1>
+    <p class="fs-5 muted-text">
+        Barcha sevimli qo‘shiqlaringiz bir joyda.
+    </p>
+</section>
+
+<!-- Songs Header -->
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+
+    <h3 class="fw-bold mb-0">All Songs</h3>
+
+    <div class="d-flex align-items-center gap-2">
+        <span class="badge bg-secondary">
+            {{ songs|length }} ta qo‘shiq
+        </span>
+
+        <a href="{% url 'add_song' %}" class="btn btn-primary">
+            + Yangi qo‘shiq qo‘shish
+        </a>
+    </div>
+
+</div>
+
+<!-- Songs List -->
+<div class="row g-4">
+
+    {% for song in songs %}
+
+    <div class="col-md-6 col-lg-4">
+
+        <div class="song-card p-4 h-100">
+
+            <!-- Song Image -->
+            {% if song.image %}
+                <div class="mb-3">
+                    <img
+                        src="{{ song.image.url }}"
+                        alt="{{ song.title }}"
+                        class="img-fluid rounded-3 w-100"
+                        style="height: 220px; object-fit: cover;"
+                    >
+                </div>
+            {% else %}
+                <div class="music-icon mb-3 text-center"
+                     style="font-size: 55px;">
+                    🎵
+                </div>
+            {% endif %}
+
+            <div class="mb-3">
+
+                <h5 class="mb-1">{{ song.title }}</h5>
+
+                <small class="muted-text">
+                    {{ song.artist.name|default:"Noma'lum ijrochi" }}
+                </small>
+
+                <div class="mt-2">
+
+                    {% for genre in song.genres.all %}
+
+                        <span class="badge bg-info text-dark me-1 mb-1">
+                            {{ genre.name }}
+                        </span>
+
+                    {% empty %}
+
+                        <span class="badge bg-secondary">
+                            Janr belgilanmagan
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <hr class="border-secondary">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                <span class="muted-text">
+                    ⏱ {{ song.duration|format_duration }}
+                </span>
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    <a href="{% url 'song_detail' song.id %}"
+                       class="btn btn-primary btn-sm">
+                        View Details →
+                    </a>
+
+                    <a href="{% url 'edit_song' song.id %}"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a href="{% url 'delete_song' song.id %}"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="col-12">
+        <div class="alert alert-secondary">
+            Hozircha qo‘shiqlar mavjud emas.
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

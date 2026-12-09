@@ -1,0 +1,232 @@
+
+{% extends "admin/base.html" %}
+
+{% block title %}Music Archive Admin{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+
+<style>
+    :root {
+        --primary: #258BFF;
+        --secondary: #172338;
+        --body-bg: #080d18;
+        --darkened-bg: #111C2E;
+        --selected-row: #1C2B42;
+        --hairline-color: #26364D;
+    }
+
+    /* NEON WAVES BACKGROUND */
+    /* NEON PREMIUM BACKGROUND */
+html {
+    min-height: 100%;
+    background: #080d18 !important;
+}
+
+body {
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+    background: #080d18 !important;
+    color: #E5EAF2 !important;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse 650px 500px at 0% 15%,
+            rgba(255, 25, 65, 0.38),
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse 700px 550px at 100% 20%,
+            rgba(0, 110, 255, 0.38),
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse 700px 400px at 50% 100%,
+            rgba(0, 70, 160, 0.25),
+            transparent 75%
+        ),
+        #080d18;
+}
+
+/* Admin ichki qismlarini shaffof qilish */
+#container,
+#main,
+#content,
+#content-main,
+#content-related,
+.dashboard #content {
+    background: transparent !important;
+}
+
+    /* Yuqori panel */
+    #header {
+        background: rgba(17, 28, 46, 0.92) !important;
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid #26364D;
+        padding: 15px 25px;
+    }
+
+    #branding h1 a {
+        color: #FFFFFF !important;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+    }
+
+    #user-tools {
+        color: #AAB8CC !important;
+    }
+
+    /* Asosiy qism */
+    #content {
+        color: #E5EAF2 !important;
+    }
+
+    .module,
+    .inline-group,
+    #changelist,
+    .login #content {
+        background: rgba(23, 35, 56, 0.94) !important;
+        border: 1px solid #26364D !important;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+    }
+
+    .module h2,
+    .module caption,
+    .inline-group h2 {
+        background: #1D304B !important;
+        color: #FFFFFF !important;
+        padding: 13px 16px;
+    }
+
+    /* Havolalar */
+    a:link, a:visited {
+        color: #55A5FF;
+    }
+
+    a:hover {
+        color: #FF526B;
+    }
+
+    /* Tugmalar */
+    .button,
+    input[type=submit],
+    input[type=button],
+    .submit-row input {
+        background: #258BFF !important;
+        color: white !important;
+        border: none !important;
+        border-radius: 7px !important;
+        padding: 9px 16px !important;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .button:hover,
+    input[type=submit]:hover,
+    input[type=button]:hover {
+        background: #1475E0 !important;
+    }
+
+    .deletelink,
+    a.deletelink {
+        background: #E33B52 !important;
+        color: white !important;
+        border-radius: 6px;
+    }
+
+    /* Input maydonlari */
+    input, select, textarea {
+        background: #0F192A !important;
+        color: #F1F5F9 !important;
+        border: 1px solid #34445C !important;
+        border-radius: 6px !important;
+        padding: 8px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        border-color: #258BFF !important;
+        box-shadow: 0 0 0 2px rgba(37,139,255,0.15);
+        outline: none;
+    }
+
+    /* Jadval */
+    tr:nth-child(even) {
+        background: #192840 !important;
+    }
+
+    tr:hover {
+        background: #223650 !important;
+    }
+
+    td, th {
+        border-color: #26364D !important;
+    }
+
+    /* Yon panel */
+    #nav-sidebar {
+        background: rgba(17, 28, 46, 0.95) !important;
+        border-right: 1px solid #26364D;
+    }
+
+    #nav-sidebar .current-model {
+        background: #1D304B !important;
+    }
+
+    /* Breadcrumbs */
+    .breadcrumbs {
+        background: #111C2E !important;
+        color: #AAB8CC !important;
+        border: 1px solid #26364D;
+        border-radius: 7px;
+    }
+
+    /* Matnlar */
+    .help,
+    p.help,
+    span.help,
+    #footer {
+        color: #94A3B8 !important;
+    }
+
+    /* Yuqori qo'shish tugmalari */
+    .object-tools a {
+        background: #258BFF !important;
+        border-radius: 6px !important;
+    }
+
+    .object-tools a:hover {
+        background: #1475E0 !important;
+    }
+
+    /* Xabarlar */
+    ul.messagelist li.success {
+        background: #14532D !important;
+        color: #DCFCE7 !important;
+    }
+
+    ul.messagelist li.error {
+        background: #7F1D1D !important;
+        color: #FEE2E2 !important;
+    }
+</style>
+{% endblock %}
+
+{% block branding %}
+<h1>
+    <a href="{% url 'admin:index' %}">
+        🎵 Music Archive
+    </a>
+</h1>
+{% endblock %}
+
