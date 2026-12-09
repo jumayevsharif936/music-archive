@@ -17,6 +17,24 @@ class Genre(models.Model):
         return self.name
 
 
+class Album(models.Model):
+    title = models.CharField(max_length=200)
+
+    artist = models.ForeignKey(
+        Artist,
+        on_delete=models.CASCADE,
+        related_name='albums'
+    )
+
+    release_year = models.PositiveIntegerField(
+        null=True,
+        blank=True
+    )
+
+    def __str__(self):
+        return self.title
+
+
 class Song(models.Model):
     title = models.CharField(max_length=200)
 
@@ -25,6 +43,14 @@ class Song(models.Model):
         on_delete=models.CASCADE,
         related_name='songs',
         null=True
+    )
+
+    album = models.ForeignKey(
+        Album,
+        on_delete=models.SET_NULL,
+        related_name='songs',
+        null=True,
+        blank=True
     )
 
     genre = models.ForeignKey(
@@ -51,4 +77,3 @@ class Song(models.Model):
 
     def __str__(self):
         return self.title
-

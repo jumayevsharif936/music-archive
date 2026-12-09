@@ -1,7 +1,6 @@
 
-
 from django import forms
-from .models import Song
+from .models import Song, Album
 
 
 class SongForm(forms.ModelForm):
@@ -38,6 +37,7 @@ class SongForm(forms.ModelForm):
         fields = [
             'title',
             'artist',
+            'album',
             'genres',
             'image'
         ]
@@ -49,6 +49,10 @@ class SongForm(forms.ModelForm):
             }),
 
             'artist': forms.Select(attrs={
+                'class': 'form-select'
+            }),
+
+            'album': forms.Select(attrs={
                 'class': 'form-select'
             }),
 
@@ -80,3 +84,4 @@ class SongForm(forms.ModelForm):
             self.save_m2m()
 
         return song
+

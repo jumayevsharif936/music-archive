@@ -1,6 +1,4 @@
 
-
-
 {% extends 'music/base.html' %}
 
 {% block title %}Add New Song{% endblock %}
@@ -32,6 +30,16 @@
                     {{ form.artist.errors }}
                 </div>
 
+                <!-- Album -->
+                <div class="mb-3">
+                    <label class="form-label">Album</label>
+                    {{ form.album }}
+                    {{ form.album.errors }}
+                    <small class="muted-text">
+                        Qo‘shiq tegishli bo‘lgan albomni tanlang.
+                    </small>
+                </div>
+
                 <!-- Janrlar -->
                 <div class="mb-3">
                     <label class="form-label">Janrlar</label>
@@ -49,7 +57,6 @@
                 </label>
 
                 <div class="row mb-3">
-
                     <div class="col-6">
                         <label class="form-label">Daqiqa</label>
                         {{ form.minutes }}
@@ -61,7 +68,6 @@
                         {{ form.seconds }}
                         {{ form.seconds.errors }}
                     </div>
-
                 </div>
 
                 <!-- Rasm yuklash -->

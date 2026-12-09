@@ -35,6 +35,37 @@
 
             <hr class="border-secondary">
 
+            <!-- Album Information -->
+            <div class="py-3">
+                <h6 class="muted-text">Album Information</h6>
+
+                {% if song.album %}
+                    <h4>💿 {{ song.album.title }}</h4>
+
+                    <p class="muted-text mb-1">
+                        Ijrochi:
+                        {{ song.album.artist }}
+                    </p>
+
+                    {% if song.album.release_year %}
+                        <p class="muted-text mb-0">
+                            Chiqarilgan yil:
+                            {{ song.album.release_year }}
+                        </p>
+                    {% else %}
+                        <p class="muted-text mb-0">
+                            Chiqarilgan yil: Noma'lum
+                        </p>
+                    {% endif %}
+                {% else %}
+                    <span class="badge bg-secondary">
+                        Album belgilanmagan
+                    </span>
+                {% endif %}
+            </div>
+
+            <hr class="border-secondary">
+
             <!-- Genres -->
             <div class="py-3">
                 <h6 class="muted-text">Genres</h6>
